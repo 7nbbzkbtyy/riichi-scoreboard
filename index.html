@@ -64,7 +64,7 @@ function history(){
   }
   const cards=db.games.map((game,k)=>'<article><header><strong>第 '+(k+1)+' 场半庄</strong> · '+(game.done?'已结束':'进行中')+'</header><time>'+esc(game.date)+'</time><p>'+game.names.map((n,i)=>tag(n,game.points[i]+(game.done?' 点 · '+signed(pts(game,i))+' PT':' 点'))).join('')+'</p><details><summary>逐局收支</summary>'+game.log.map(line=>'<p>'+esc(line)+'</p>').join('')+(game.log.length?'':'暂无收支')+'</details></article>').reverse().join('');
   modal('<section class="ledger"><h2>对局记录</h2><h3>累计 PT</h3>'+(summary||'暂无已结束半庄')+chart+'<h3>半庄明细</h3>'+(cards||'暂无记录')+'</section>');
-}function render(){if(!g||g.done){app.innerHTML='<main><small>四人立直麻将　／　半庄</small><h1>四方记分桌</h1>'+(g?.done?'<h2>终局成绩</h2>'+g.names.map((n,i)=>esc(n)+'　'+g.points[i]+'　'+Number(pts(g,i).toFixed(2))+' PT').join('<br>')+'<p><button onclick="undo()">撤销终局</button></p>':'')+'<h2>入座</h2><form onsubmit="start(event)">'+ids.map(i=>'<label>'+winds[i]+'家（'+['下方','右侧','上方','左侧'][i]+'） <input required maxlength="16" list="players" name="player"></label>').join('')+'<datalist id="players">'+[...new Set(db.games.flatMap(x=>x.names))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist><button type="submit" value="direct">直接入座</button><button type="submit" value="random">随机入座</button></form><button onclick="history()">对局记录与累计 PT</button><p><small id="offline"></small></p></main>';document.querySelector('#offline').textContent=offline;return}
+}function render(){if(!g||g.done){app.innerHTML='<main><small>四人立直麻将　／　半庄</small><h1>四方记分桌</h1>'+(g?.done?'<h2>终局成绩</h2>'+g.names.map((n,i)=>esc(n)+'　'+g.points[i]+'　'+Number(pts(g,i).toFixed(2))+' PT').join('<br>')+'<p><button onclick="undo()">撤销终局</button></p>':'')+'<h2>入座</h2><form onsubmit="start(event)">'+ids.map(i=>'<label>'+winds[i]+'家（'+['下方','右侧','上方','左侧'][i]+'） <input required maxlength="16" list="players" name="player"></label>').join('')+'<datalist id="players">'+[...new Set(db.games.flatMap(x=>x.names))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist><button type="submit" value="direct">直接入座</button><button type="submit" value="random">随机入座</button></form><button onclick="history()">对局记录与累计 PT</button><p><small id="offline"></small></p><p><small>日语配音：<a href="https://amitaro.net/" target="_blank" rel="noopener">あみたろの声素材工房（あみたろ）</a> · <a href="https://amitaro.net/voice/voice_rule/" target="_blank" rel="noopener">素材使用条款</a></small></p></main>';document.querySelector('#offline').textContent=offline;return}
 app.innerHTML='<div class="table"><section class="center" style="transform:translate(-50%,-50%) rotate('+[0,-90,180,90][g.round%4]+'deg)">'+ids.map(wind=>dialScore(wind)).join('')+'<section class="hub"><h2>'+label()+'</h2><div class="hub-row"><div class="counters">'+stick('供托',1,g.pool/1000)+stick('本场',8,g.h)+'</div><button class="draw-key" onclick="draw()">流局</button></div><button class="dice" aria-label="掷两颗骰子" onclick="roll(this)">'+diceText()+'</button><div><button onclick="history()">记录</button><button onclick="requestEnd()">结束对局</button><button onclick="undo()">撤销</button></div></section></section></div>'}
 function dialScore(wind){
   const seat=(g.round%4+wind)%4;
@@ -76,7 +76,7 @@ function stick(name,dots,count){
 }function diceText(){
   const faces=[[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
   return (g.dice||[1,1]).map(n=>'<span class="die" role="img" aria-label="'+n+'点">'+faces[n-1].map(p=>'<i style="grid-area:'+Math.ceil(p/3)+'/'+((p-1)%3+1)+'"></i>').join('')+'</span>').join('');
-}function roll(button){g.dice=[1,2].map(()=>1+Math.floor(Math.random()*6));button.innerHTML=diceText();button.animate([{transform:'rotate(-12deg) scale(.85)'},{transform:'rotate(9deg)'},{transform:'none'}],260);localStorage.setItem(key,JSON.stringify(db))}function start(e){e.preventDefault();let names=new FormData(e.target).getAll('player').map(n=>n.trim());if(names.includes('')||new Set(names).size!==4)return alert('请输入四个不同的名字');if(e.submitter?.value==='random'){for(let i=3;i;i--){let j=Math.floor(Math.random()*(i+1));[names[i],names[j]]=[names[j],names[i]]}}g={names,date:new Date().toLocaleString(),round:0,h:0,pool:0,points:ids.map(()=>25000),ready:[],log:[],undo:[]};db.games.push(g);save()}
+}function roll(button){g.dice=[1,2].map(()=>1+Math.floor(Math.random()*6));button.innerHTML=diceText();button.animate([{transform:'rotate(-12deg) scale(.85)'},{transform:'rotate(9deg)'},{transform:'none'}],260);localStorage.setItem(key,JSON.stringify(db))}function start(e){e.preventDefault();let names=new FormData(e.target).getAll('player').map(n=>n.trim());if(names.includes('')||new Set(names).size!==4)return alert('请输入四个不同的名字');if(e.submitter?.value==='random'){for(let i=3;i;i--){let j=Math.floor(Math.random()*(i+1));[names[i],names[j]]=[names[j],names[i]]}}g={names,date:new Date().toLocaleString(),round:0,h:0,pool:0,points:ids.map(()=>25000),ready:[],log:[],undo:[]};db.games.push(g);save();playCall('start')}
 function requestEnd(){
   if(g.done)return;
   const confirmed=new Set();
@@ -111,7 +111,8 @@ function requestEnd(){
   });
 }function snapshot(){let {undo,log,...state}=g;undo.push(JSON.stringify(state))}
 function undo(){if(!g.undo.length)return alert('暂无可撤销操作');if(confirm('撤销 '+g.log.at(-1)+'？')){g.done=false;Object.assign(g,JSON.parse(g.undo.pop()));g.log.pop();save()}}
-function reach(i){if(g.ready.includes(i))return;snapshot();g.points[i]-=1000;g.pool+=1000;g.ready.push(i);g.log.push(label()+' '+g.names[i]+' 立直 −1000');save();let audio=new AudioContext(),tone=audio.createOscillator(),gain=audio.createGain();tone.frequency.value=880;gain.gain.value=.12;tone.connect(gain).connect(audio.destination);tone.start();tone.stop(audio.currentTime+.25);tone.onended=()=>audio.close()}
+function playCall(name){new Audio('./'+name+'-amitaro.wav').play().catch(()=>{})}
+function reach(i){if(g.ready.includes(i))return;snapshot();g.points[i]-=1000;g.pool+=1000;g.ready.push(i);g.log.push(label()+' '+g.names[i]+' 立直 −1000');save();playCall('riichi')}
 function diff(i){
   const seats=ids.map(offset=>{
     const j=(i+offset)%4;
@@ -121,7 +122,7 @@ function diff(i){
   });
   modal('<section class="gapboard" aria-label="四方分差">'+seats.join('')+'</section>',[0,-90,180,90][i]);
 }const opts=(arr,txt)=>arr.map(v=>'<option value="'+v+'">'+esc(txt(v))+'</option>').join('');
-function win(i,ron){
+function win(i,ron){playCall(ron?'ron':'tsumo');
   let choices='';
   if(ron){
     const cards=['上家','对家','下家'].map((position,index)=>{
@@ -146,6 +147,10 @@ function previewDraw(){let ready=[...content.querySelectorAll(':checked')].map(x
 function preview(lines,d,repeat,drawn){let end=g.round===7&&!repeat;if(end&&drawn&&g.pool){let p=g.points.map((x,i)=>x+d[i]),tops=ids.filter(i=>p[i]===Math.max(...p));tops.forEach(i=>{d[i]+=g.pool/tops.length;lines.push('供托 → '+g.names[i]+' '+g.pool/tops.length)})}let record=label()+' '+g.h+'本场 · '+lines.join(' / ');modal('<h2>确认点棒收支</h2><p>'+lines.map(esc).join('<br>')+'</p><p>'+(end?'半庄结束':repeat?'庄家连庄':'轮换庄家')+'</p><button id="commit">确认入账</button>');commit.onclick=()=>{snapshot();g.points=g.points.map((x,i)=>x+d[i]);g.log.push(record);if(!drawn||end)g.pool=0;g.ready=[];g.h=repeat||drawn?g.h+1:0;if(!repeat)g.round++;g.done=end;box.close();save()}}
 let offline='本地文件模式';render();if('serviceWorker' in navigator&&location.protocol!=='file:'){offline='正在准备离线缓存';navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{offline='离线已就绪';render()}).catch(()=>{offline='离线缓存失败，请联网重新打开';render()})}
 </script></html>
+
+
+
+
 
 
 
