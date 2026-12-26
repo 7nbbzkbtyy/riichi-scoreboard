@@ -1,0 +1,163 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><title>四方 · 半庄记分</title><link rel="manifest" href="manifest.webmanifest"><style>
+*{box-sizing:border-box}body{margin:0;background:#0c302c;color:#fbefdc;font:17px system-ui,sans-serif}main{max-width:820px;margin:auto;padding:5vw}h1,h2{font-family:serif}h1{font-size:42px}button,input,select{padding:10px;margin:3px;border:1px solid #76988b;border-radius:8px;font:inherit}button{background:#e9d8b5;color:#173d34;cursor:pointer}button:disabled{opacity:.5}input,select{max-width:95%}small{color:#c0ccba}.table{position:relative;height:96dvh;min-height:540px;background:radial-gradient(ellipse,#205348,#0c302c 75%)}.seat,.center{position:absolute;text-align:center;left:50%;top:50%;transform:translate(-50%,-50%)}.seat{width:190px;border-top:2px solid #ad936b;padding:5px}.seat strong{display:block;font: bold 32px Georgia}.s0{top:85%}.s1{left:84%;transform:translate(-50%,-50%) rotate(-90deg)}.s2{top:15%;transform:translate(-50%,-50%) rotate(180deg)}.s3{left:16%;transform:translate(-50%,-50%) rotate(90deg)}.center{width:40%}.center h2{margin:4px}.center button,.seat button{font-size:15px}dialog{width:min(470px,92vw);max-height:88vh;border:0;border-radius:16px;background:#faf5e9;color:#15392f;padding:22px}dialog::backdrop{background:#041a17be}p{line-height:1.55}label{display:block;margin:7px 0}details{margin:14px 0}
+.table{height:100dvh;background:radial-gradient(ellipse at 50% 45%,#326458,#102f31 75%);overflow:hidden}.center{width:clamp(150px,24vmin,230px);aspect-ratio:1;border-radius:24%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(145deg,#284047,#0d191e);border:5px ridge #a38b5d;box-shadow:0 8px 0 #101e21,0 13px 20px #051615aa,inset 0 0 0 3px #455451}.wind{position:absolute;color:#d4b783;font: bold 16px serif}.w0{bottom:1%}.w1{right:3%;transform:rotate(-90deg)}.w2{top:1%;transform:rotate(180deg)}.w3{left:3%;transform:rotate(90deg)}.center h2{font-size:21px}.center small{font-size:13px}.center button{padding:2px 8px}.center .dice{font:28px/1.15 system-ui;color:#ffead4;background:#643e30;box-shadow:0 3px 0 #271911}.seat{width:210px;border-radius:15px;background:linear-gradient(155deg,#345851,#1a3935);box-shadow:0 5px 0 #102c29,0 8px 14px #09221d99}.seat button{padding:6px 9px}.seat .score{display:block;margin:auto;color:#fff3d7;background:transparent;border:0;font:bold 32px Georgia}.s0{top:84%}.s2{top:16%}.seat span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}dialog{max-width:min(92vw,88dvh)}
+dialog:has(.gapboard){width:min(88vw,88dvh,760px);aspect-ratio:1;padding:0;background:radial-gradient(at center,#2a5850,#112f2b);color:#fff4d9;border:3px solid #aa9870;box-shadow:0 10px 32px #001c}
+.gapboard{position:absolute;inset:0}.gap{position:absolute;text-align:center;width:46%;transform:translate(-50%,-50%)}.gap strong{display:block;font: bold clamp(24px,6vmin,60px) Georgia;font-variant-numeric:tabular-nums}.gap small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pos0{left:50%;top:85%}.pos1{left:85%;top:50%;transform:translate(-50%,-50%) rotate(-90deg)}.pos2{left:50%;top:15%;transform:translate(-50%,-50%) rotate(180deg)}.pos3{left:15%;top:50%;transform:translate(-50%,-50%) rotate(90deg)}dialog:has(.gapboard)>button{position:absolute;left:3%;bottom:3%;min-height:44px}
+.payers{border:0;padding:0;margin:12px 0}.payers div{display:flex;gap:8px}.payers label{flex:1;min-width:0;position:relative}.payers input{position:absolute;opacity:0}.payers span{display:block;text-align:center;padding:7px;border:2px solid #acb7ab;border-radius:8px;cursor:pointer}.payers b{display:block;overflow-wrap:anywhere}.payers input:checked+span{background:#205348;color:white;border-color:#205348}.payers input:focus-visible+span{outline:3px solid #aa762c}[hidden]{display:none!important}dialog:has(.endboard)>button{display:none}.end-summary{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52%;text-align:center}.end-summary h2,.end-summary p{margin:4px}.endboard .gap button{min-height:44px}.center>div button{font-size:12px;padding:4px;margin:1px}dialog:has(.ledger){width:min(840px,94vw);max-width:94vw}.ledger article,.trend{background:#fffdf4;border:1px solid #d5d3bd;border-radius:12px;padding:12px;margin:10px 0}.record-tag{display:inline-block;border-left:4px solid var(--ink);padding:6px 9px;margin:3px;background:#edece0;border-radius:4px;font-variant-numeric:tabular-nums}.record-tag b{color:var(--ink)}.trend{overflow-x:auto}.trend text,.ledger time{font:13px system-ui;fill:#475650;color:#475650}.ledger details p{border-top:1px solid #ddd;padding-top:6px}.table{background:radial-gradient(ellipse at 47% 40%,#396079,#213f5e 67%,#152c44)}
+.center{width:clamp(236px,40vmin,430px);border-radius:16%;border:6px ridge #526378;background:linear-gradient(145deg,#465565,#202d40 46%,#101b2d);box-shadow:0 8px 0 #0f1a28,0 12px 18px #08132299,inset 0 0 0 3px #162332}
+.center::before{content:"";position:absolute;inset:22%;border-radius:18%;background:linear-gradient(145deg,#111f2b,#213944);border:2px solid #566577;box-shadow:inset 0 3px 7px #0008;pointer-events:none}
+.center>*{position:relative}.center h2{color:#a0ebdd;font-size:clamp(16px,2.8vmin,28px)}.center small{color:#c6ddd8;font-size:clamp(10px,1.5vmin,15px)}.center .dice{background:#263944;color:#f1e4cb;border-color:#51626d;margin:2px;font-size:clamp(19px,3.5vmin,34px)}.center>div button{background:#233845;color:#dbe8e8;border-color:#476174}
+.center .dial-score{position:absolute;display:flex;align-items:center;justify-content:center;gap:6px;width:58%;height:16%;margin:0;background:linear-gradient(#15202d,#101b28);border:1px solid #536274;box-shadow:inset 0 2px 4px #070e16;color:#ffd482;font:600 clamp(19px,3.5vmin,40px)/1 Georgia;font-variant-numeric:tabular-nums}.dial-score b{background:#344858;color:#dfebee;border-radius:5px;padding:4px;font: bold .67em serif}.d0 b{background:#9c4438;color:#fff2dc}.d0{bottom:4%}.d2{top:4%;transform:rotate(180deg)}.d1,.d3{top:50%;left:50%}.d1{transform:translate(-50%,-50%) rotate(-90deg) translateY(243%)}.d3{transform:translate(-50%,-50%) rotate(90deg) translateY(243%)}
+.seat{background:linear-gradient(145deg,#334e62,#213a4c);box-shadow:0 4px 0 #122635,0 7px 12px #12233466}.seat .score{display:none}
+@media(max-width:580px){.center{width:clamp(188px,43vw,236px)}.s1{left:93%}.s3{left:7%}.seat{width:170px}.center>div button{font-size:10px;padding:2px}}
+.table{height:100dvh;min-height:0}.center{width:min(97vw,97dvh);border-radius:9%}.center::before{inset:34%;border-radius:16%}
+.center .player-rail{position:absolute;left:50%;top:50%;width:49%;height:24%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1%;border:1px solid #506272;border-radius:12px;background:linear-gradient(#152130,#233748);box-shadow:inset 0 2px 5px #101927}
+.rail0{transform:translate(-50%,-50%) translateY(151%)}.rail1{transform:translate(-50%,-50%) rotate(-90deg) translateY(151%)}.rail2{transform:translate(-50%,-50%) rotate(180deg) translateY(151%)}.rail3{transform:translate(-50%,-50%) rotate(90deg) translateY(151%)}
+.center .rail-score{background:transparent;border:0;color:#ffd18a;font:bold clamp(23px,5.5vmin,72px)/1 Georgia;margin:0}.rail-score b{vertical-align:middle;font:bold .48em serif;background:#3d5363;color:#fff1d8;padding:.2em;border-radius:4px}.rail0 .rail-score b{background:#974236}.player-rail>span{max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(12px,2.6vmin,25px)}.player-rail>div{display:flex;justify-content:center}.player-rail>div button{margin:1px;padding:.45em .48em;font-size:clamp(11px,2.25vmin,24px)}.center>div button{font-size:clamp(10px,1.8vmin,18px)}
+.center .corner{position:absolute;width:12%;height:12%;display:grid;place-items:center;border:2px ridge #647280;border-radius:18%;background:#172a3c;color:#e5e0ce;font:bold 6vmin serif}.center .corner0{bottom:2%;left:2%;background:#813e39}.corner1{bottom:2%;right:2%;transform:rotate(-90deg)}.corner2{top:2%;right:2%;transform:rotate(180deg)}.corner3{top:2%;left:2%;transform:rotate(90deg)}
+.center .player-rail{width:64%;height:21%;border:0;background:transparent;box-shadow:none;display:grid;grid-template-columns:20% 60% 20%;grid-template-rows:45% 23% 32%;gap:0}.rail0{transform:translate(-50%,-50%) translateY(182%)}.rail1{transform:translate(-50%,-50%) rotate(-90deg) translateY(182%)}.rail2{transform:translate(-50%,-50%) rotate(180deg) translateY(182%)}.rail3{transform:translate(-50%,-50%) rotate(90deg) translateY(182%)}
+.player-rail .rail-score{grid-area:1/2}.player-rail>span{grid-area:2/2;justify-self:center}.player-rail .reach-key{grid-area:3/1/4/4;width:88%;justify-self:center}.player-rail .tsumo{grid-area:2/1}.player-rail .ron{grid-area:2/3}.player-rail button:not(.rail-score){background:linear-gradient(#385263,#233747);color:#f6e9ce;font-size:2.6vmin;padding:.3em;border-color:#6c8086}.center::before{inset:28%;border-radius:11%}.center .counters,.counter{display:flex;align-items:center;justify-content:center;gap:.55em}.counter{font-size:clamp(11px,1.8vmin,19px);gap:.25em}.stick{display:grid;grid-template-columns:repeat(2,1fr);align-content:center;justify-items:center;gap:2px;width:1em;height:2.5em;border-radius:5px;background:ivory}.stick i{width:.22em;height:.22em;border-radius:50%;background:#263742}.stick i:only-child{grid-column:span 2;background:#a93430;width:.42em;height:.42em}.center .draw-key{font-size:2vmin}
+.player-rail .reach-key:disabled{opacity:1;background:transparent;border-color:transparent;display:grid;place-items:center}.riichi-stick{display:block;width:62%;height:auto;aspect-ratio:10/1;border-radius:7px;justify-self:center;background:linear-gradient(#fffef5,#e8e3d4);box-shadow:inset 0 -2px 2px #b8b29f,0 2px 4px #101a23;position:relative}.riichi-stick::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:58%;aspect-ratio:1;border-radius:50%;background:#ad332e}.table{background:radial-gradient(ellipse at 50% 38%,#496aa1,#223f70)}.center{border:3px solid #111928;border-radius:1%;background:linear-gradient(145deg,#525968,#272d40 45%,#3a4051);box-shadow:0 5px 0 #101726,0 8px 15px #10192699}.center::before{display:none}.center .corner{width:17%;height:17%;border-radius:5%;font-size:8vmin}.center .corner0{left:.7%;bottom:.7%}.center .corner1{right:.7%;bottom:.7%}.center .corner2{right:.7%;top:.7%}.center .corner3{left:.7%;top:.7%}
+.center .player-rail{width:64%;height:26%;display:block;pointer-events:none;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(139%)}.rail0{--angle:0deg}.rail1{--angle:-90deg}.rail2{--angle:180deg}.rail3{--angle:90deg}
+.player-rail>*{position:absolute}.player-rail button{pointer-events:auto;margin:0;border-radius:0}.center .rail-score{inset:0 12% 29%;width:76%;padding-bottom:6%;background:linear-gradient(#101724,#242d40);clip-path:polygon(8% 0,92% 0,100% 21%,96% 50%,87% 100%,13% 100%,4% 50%,0 21%);color:#ffd178;font-size:6vmin}.player-rail>span{top:44%;left:26%;width:48%;pointer-events:none;color:#c2cbd6;font-size:2.2vmin}.center .player-rail button:not(.rail-score){border:0;border-radius:0;color:#f2ead8;background:linear-gradient(150deg,#657080,#383e50 70%);box-shadow:inset 0 2px #8791a2,inset 0 -3px #252a39}.center .player-rail .reach-key{bottom:0;left:0;height:28%;width:100%;clip-path:polygon(0 0,100% 0,100% 70%,95% 100%,0 100%)}.player-rail .tsumo,.player-rail .ron{bottom:29%;height:44%;width:25%}.player-rail .tsumo{left:0;clip-path:polygon(0 65%,34% 0,60% 0,100% 100%,15% 100%)}.player-rail .ron{right:0;clip-path:polygon(0 100%,40% 0,66% 0,100% 65%,85% 100%)}
+.center .hub{position:absolute;inset:27%;clip-path:polygon(8% 0,92% 0,100% 8%,100% 92%,92% 100%,8% 100%,0 92%,0 8%);background:linear-gradient(145deg,#252e3c,#101927);border:3px ridge #535e6e;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}.hub h2{font-size:4.8vmin;margin:0;color:#9edecf}.hub-row{display:flex;align-items:center;gap:.7vmin}.hub button{margin:1px;padding:.6vmin;font-size:2vmin}.center .hub .dice{display:flex;gap:1.7vmin;padding:.5vmin;background:transparent;border:0;box-shadow:none}.die{width:10vmin;aspect-ratio:1;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;padding:1.1vmin;border-radius:16%;background:linear-gradient(145deg,#fffdf2,#dfd7be);box-shadow:0 .5vmin #a69b83,0 .7vmin 1vmin #080e19}.die i{width:75%;aspect-ratio:1;background:#253244;border-radius:50%}.die i:only-child{background:#a83732}.hub button:not(.dice){background:#344254;color:#f3eadb}
+.center .hub button:not(.dice){font-size:clamp(14px,2.65vmin,29px);min-height:clamp(32px,5.8vmin,58px);padding:.45vmin .85vmin;line-height:1.2}.counter .stick-count{font-size:clamp(15px,2.6vmin,28px);font-weight:600;font-variant-numeric:tabular-nums}</style><div id="app"></div><dialog id="box"><div id="content"></div><button onclick="box.close()">关闭</button></dialog><script>
+const winds='東南西北', ids=[0,1,2,3],key='fourwinds-v1', app=document.querySelector('#app'),box=document.querySelector('#box'),content=document.querySelector('#content');
+let db=JSON.parse(localStorage.getItem(key)||'{"games":[]}'), g=db.games.at(-1);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label=()=> (g.round<4?'東':'南')+['一','二','三','四'][g.round%4]+'局';
+const save=()=>{localStorage.setItem(key,JSON.stringify(db));render()};
+function modal(html,angle=0){content.innerHTML=html;box.style.transform='rotate('+angle+'deg)';if(!box.open)box.showModal()}
+function pts(game,i){let p=game.points,above=p.filter(x=>x>p[i]).length,tied=p.filter(x=>x===p[i]).length;return (p[i]-25000)/1000+[15,5,-5,-15].slice(above,above+tied).reduce((a,b)=>a+b,0)/tied}
+function history(){
+  const totals=new Map(),colors=new Map();
+  const signed=v=>(v>0?'+':'')+Number(v.toFixed(2));
+  const rank=(game,i)=>1+game.points.filter(p=>p>game.points[i]).length;
+  db.games.forEach(game=>game.names.forEach((n,i)=>{
+    if(!colors.has(n))colors.set(n,'hsl('+Math.round(colors.size*137.5)%360+' 55% 38%)');
+    if(game.done)totals.set(n,(totals.get(n)||0)+pts(game,i));
+  }));
+  const tag=(n,value)=>'<span class="record-tag" style="--ink:'+colors.get(n)+'"><b>'+esc(n)+'</b> '+value+'</span>';
+  const summary=[...totals].sort((a,b)=>b[1]-a[1]).map(([n,v])=>tag(n,signed(v)+' PT')).join('');
+  const games=db.games.filter(game=>game.done);
+  let chart='';
+  if(games.length){
+    const width=Math.max(320,games.length*110+45);
+    const x=i=>65+i*110,y=r=>24+(r-1)*42;
+    let plot=ids.map(i=>'<text x="6" y="'+(y(i+1)+4)+'">'+(i+1)+'位</text><path d="M40 '+y(i+1)+' H'+width+'" stroke="#deddd0"/>').join('');
+    const labels=[];
+    games.forEach((game,k)=>{
+      plot+='<text x="'+x(k)+'" y="180" text-anchor="middle">第'+(k+1)+'场</text>';
+      const ranks=game.names.map((_,i)=>rank(game,i));
+      const dotX=(i)=>x(k)+12*(ranks.slice(0,i).filter(r=>r===ranks[i]).length-(ranks.filter(r=>r===ranks[i]).length-1)/2);
+      game.names.forEach((n,i)=>{
+        const cx=dotX(i),cy=y(ranks[i]),color=colors.get(n),prev=games[k-1],j=prev?prev.names.indexOf(n):-1;
+        if(j>=0){
+          const pr=rank(prev,j),rs=prev.names.map((_,t)=>rank(prev,t));
+          const px=x(k-1)+12*(rs.slice(0,j).filter(r=>r===pr).length-(rs.filter(r=>r===pr).length-1)/2);
+          plot+='<path d="M'+px+' '+y(pr)+' L'+cx+' '+cy+'" stroke="'+color+'" stroke-width="2.5"/>';
+        }
+        labels.push('<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="'+color+'"><title>'+esc(n)+' · 第'+ranks[i]+'名 · '+game.points[i]+'点</title></circle>');
+      });
+    });
+    chart='<h3>半庄名次走势</h3><div class="trend"><svg role="img" aria-label="各场终局名次走势" width="'+width+'" height="190">'+plot+labels.join('')+'</svg></div>';
+  }
+  const cards=db.games.map((game,k)=>'<article><header><strong>第 '+(k+1)+' 场半庄</strong> · '+(game.done?'已结束':'进行中')+'</header><time>'+esc(game.date)+'</time><p>'+game.names.map((n,i)=>tag(n,game.points[i]+(game.done?' 点 · '+signed(pts(game,i))+' PT':' 点'))).join('')+'</p><details><summary>逐局收支</summary>'+game.log.map(line=>'<p>'+esc(line)+'</p>').join('')+(game.log.length?'':'暂无收支')+'</details></article>').reverse().join('');
+  modal('<section class="ledger"><h2>对局记录</h2><h3>累计 PT</h3>'+(summary||'暂无已结束半庄')+chart+'<h3>半庄明细</h3>'+(cards||'暂无记录')+'</section>');
+}function render(){if(!g||g.done){app.innerHTML='<main><small>四人立直麻将　／　半庄</small><h1>四方记分桌</h1>'+(g?.done?'<h2>终局成绩</h2>'+g.names.map((n,i)=>esc(n)+'　'+g.points[i]+'　'+Number(pts(g,i).toFixed(2))+' PT').join('<br>')+'<p><button onclick="undo()">撤销终局</button></p>':'')+'<h2>入座</h2><form onsubmit="start(event)">'+ids.map(i=>'<label>'+winds[i]+'家（'+['下方','右侧','上方','左侧'][i]+'） <input required maxlength="16" list="players" name="player"></label>').join('')+'<datalist id="players">'+[...new Set(db.games.flatMap(x=>x.names))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist><button type="submit" value="direct">直接入座</button><button type="submit" value="random">随机入座</button></form><button onclick="history()">对局记录与累计 PT</button><p><small id="offline"></small></p></main>';document.querySelector('#offline').textContent=offline;return}
+app.innerHTML='<div class="table"><section class="center" style="transform:translate(-50%,-50%) rotate('+[0,-90,180,90][g.round%4]+'deg)">'+ids.map(wind=>dialScore(wind)).join('')+'<section class="hub"><h2>'+label()+'</h2><div class="hub-row"><div class="counters">'+stick('供托',1,g.pool/1000)+stick('本场',8,g.h)+'</div><button class="draw-key" onclick="draw()">流局</button></div><button class="dice" aria-label="掷两颗骰子" onclick="roll(this)">'+diceText()+'</button><div><button onclick="history()">记录</button><button onclick="requestEnd()">结束对局</button><button onclick="undo()">撤销</button></div></section></section></div>'}
+function dialScore(wind){
+  const seat=(g.round%4+wind)%4;
+  const windTile='<b class="corner corner'+wind+'">'+winds[wind]+'</b>';
+  return windTile+'<section class="player-rail rail'+wind+'"><button class="rail-score" onclick="diff('+seat+')">'+g.points[seat]+'</button><span>'+esc(g.names[seat])+'</span><button class="tsumo" onclick="win('+seat+',false)">自摸</button><button class="ron" onclick="win('+seat+',true)">荣胡</button><button class="reach-key" '+(g.ready.includes(seat)?'disabled':'')+' onclick="reach('+seat+')">'+(g.ready.includes(seat)?'<span class="riichi-stick" role="img" aria-label="已立直，1000点棒"></span>':'立直')+'</button></section>';
+}
+function stick(name,dots,count){
+  return '<span class="counter" role="img" aria-label="'+name+' '+count+'"><i class="stick" aria-hidden="true">'+('<i></i>').repeat(dots)+'</i><span class="stick-count">×'+count+'</span></span>';
+}function diceText(){
+  const faces=[[5],[1,9],[1,5,9],[1,3,7,9],[1,3,5,7,9],[1,3,4,6,7,9]];
+  return (g.dice||[1,1]).map(n=>'<span class="die" role="img" aria-label="'+n+'点">'+faces[n-1].map(p=>'<i style="grid-area:'+Math.ceil(p/3)+'/'+((p-1)%3+1)+'"></i>').join('')+'</span>').join('');
+}function roll(button){g.dice=[1,2].map(()=>1+Math.floor(Math.random()*6));button.innerHTML=diceText();button.animate([{transform:'rotate(-12deg) scale(.85)'},{transform:'rotate(9deg)'},{transform:'none'}],260);localStorage.setItem(key,JSON.stringify(db))}function start(e){e.preventDefault();let names=new FormData(e.target).getAll('player').map(n=>n.trim());if(names.includes('')||new Set(names).size!==4)return alert('请输入四个不同的名字');if(e.submitter?.value==='random'){for(let i=3;i;i--){let j=Math.floor(Math.random()*(i+1));[names[i],names[j]]=[names[j],names[i]]}}g={names,date:new Date().toLocaleString(),round:0,h:0,pool:0,points:ids.map(()=>25000),ready:[],log:[],undo:[]};db.games.push(g);save()}
+function requestEnd(){
+  if(g.done)return;
+  const confirmed=new Set();
+  const cards=ids.map(i=>'<div class="gap pos'+i+'"><small>'+esc(g.names[i])+'</small><button data-seat="'+i+'">确认结束</button></div>');
+  const poolNote=g.pool?'供托 '+g.pool+' 点由当前最高分者平分':'按当前点数结算 PT';
+  modal('<section class="gapboard endboard">'+cards.join('')+'<div class="end-summary"><h2>结束对局？</h2><p>'+poolNote+'</p><output aria-live="polite">0 / 4 已确认</output><br><button onclick="box.close()">取消，继续对局</button></div></section>');
+  content.querySelectorAll('[data-seat]').forEach(button=>{
+    button.onclick=()=>{
+      if(!box.open||g.done||button.disabled)return;
+      confirmed.add(Number(button.dataset.seat));
+      button.disabled=true;
+      button.textContent='已确认';
+      content.querySelector('output').textContent=confirmed.size+' / 4 已确认';
+      if(confirmed.size!==4)return;
+      snapshot();
+      const lines=['四家确认提前结束'];
+      if(g.pool){
+        const leaders=ids.filter(i=>g.points[i]===Math.max(...g.points));
+        for(const i of leaders){
+          const share=g.pool/leaders.length;
+          g.points[i]+=share;
+          lines.push('供托 → '+g.names[i]+' '+share);
+        }
+      }
+      g.log.push(label()+' '+g.h+'本场 · '+lines.join(' / '));
+      g.pool=0;
+      g.ready=[];
+      g.done=true;
+      box.close();
+      save();
+    };
+  });
+}function snapshot(){let {undo,log,...state}=g;undo.push(JSON.stringify(state))}
+function undo(){if(!g.undo.length)return alert('暂无可撤销操作');if(confirm('撤销 '+g.log.at(-1)+'？')){g.done=false;Object.assign(g,JSON.parse(g.undo.pop()));g.log.pop();save()}}
+function reach(i){if(g.ready.includes(i))return;snapshot();g.points[i]-=1000;g.pool+=1000;g.ready.push(i);g.log.push(label()+' '+g.names[i]+' 立直 −1000');save();let audio=new AudioContext(),tone=audio.createOscillator(),gain=audio.createGain();tone.frequency.value=880;gain.gain.value=.12;tone.connect(gain).connect(audio.destination);tone.start();tone.stop(audio.currentTime+.25);tone.onended=()=>audio.close()}
+function diff(i){
+  const seats=ids.map(offset=>{
+    const j=(i+offset)%4;
+    const gap=g.points[i]-g.points[j];
+    const value=offset===0?g.points[i]:(gap>0?'+'+gap:String(gap));
+    return '<div class="gap pos'+offset+'"><small>'+winds[(j-g.round%4+4)%4]+' · '+esc(g.names[j])+'</small><strong>'+value+'</strong></div>';
+  });
+  modal('<section class="gapboard" aria-label="四方分差">'+seats.join('')+'</section>',[0,-90,180,90][i]);
+}const opts=(arr,txt)=>arr.map(v=>'<option value="'+v+'">'+esc(txt(v))+'</option>').join('');
+function win(i,ron){
+  let choices='';
+  if(ron){
+    const cards=['上家','对家','下家'].map((position,index)=>{
+      const seat=(i+3-index)%4;
+      return '<label><input type="radio" name="payer" value="'+seat+'"><span>'+position+'<b>'+esc(g.names[seat])+'</b></span></label>';
+    });
+    choices='<fieldset class="payers"><legend>放铳者</legend><div>'+cards.join('')+'</div></fieldset>';
+  }
+  modal('<h2>'+esc(g.names[i])+' · '+(ron?'荣胡':'自摸')+'</h2>'+choices+'<label>番数或档位 <select id="han">'+opts([1,2,3,4,5,6,8,11,13,26,39,52],v=>({5:'满贯',6:'跳满',8:'倍满',11:'三倍满',13:'役满',26:'二倍役满',39:'三倍役满',52:'四倍役满'}[v]||v+'番'))+'</select></label><label id="furow">符 <select id="fu">'+opts([30,20,25,40,50,60,70,80,90,100,110],v=>v)+'</select></label><button class="preview-win">预览支付</button>');  box.style.transform='rotate('+[0,-90,180,90][i]+'deg)';
+  han.onchange=()=>{furow.hidden=+han.value>=5};
+  const button=content.querySelector('.preview-win');
+  button.disabled=ron;
+  content.querySelectorAll('[name=payer]').forEach(input=>input.onchange=()=>{button.disabled=false});
+  button.onclick=()=>previewWin(i,ron);
+}
+function previewWin(w,r){
+  const selected=content.querySelector('[name=payer]:checked');
+  if(r&&!selected)return;
+  let p=selected?Number(selected.value):null,a=+han.value,f=+fu.value,D=g.round%4;if(a<5&&((f===20&&(r||a<2))||(f===25&&a<(r?2:3))))return alert('番符与和牌方式不符');let base=a>=13?8000*a/13:a>=11?6000:a>=8?4000:a>=6?3000:a===5?2000:Math.min(2000,f*2**(a+2));if(base===1920)base=2000;let delta=[0,0,0,0],lines=[];for(let i of ids.filter(i=>i!==w&&(!r||i===p))){let amount=100*Math.ceil(base*(r?(w===D?6:4):(w===D||i===D?2:1))/100)+g.h*(r?300:100);delta[i]-=amount;delta[w]+=amount;lines.push(g.names[i]+' → '+g.names[w]+'　'+amount)}delta[w]+=g.pool;if(g.pool)lines.push('供托 → '+g.names[w]+'　'+g.pool);preview(lines,delta,w===D,false);box.style.transform='rotate('+[0,-90,180,90][w]+'deg)'}
+function draw(){modal('<h2>流局 · 勾选听牌者</h2>'+ids.map(i=>'<label><input type="checkbox" value="'+i+'" '+(g.ready.includes(i)?'checked disabled':'')+'>'+esc(g.names[i])+'</label>').join('')+'<button onclick="previewDraw()">预览结算</button>',[0,-90,180,90][g.round%4])}
+function previewDraw(){let ready=[...content.querySelectorAll(':checked')].map(x=>+x.value),n=ready.length,d=ids.map(i=>!n||n===4?0:ready.includes(i)?3000/n:-3000/(4-n));preview(ids.map(i=>g.names[i]+(ready.includes(i)?' 听牌 ':' 未听 ')+d[i]),d,ready.includes(g.round%4),true);box.style.transform="rotate("+[0,-90,180,90][g.round%4]+"deg)"}
+function preview(lines,d,repeat,drawn){let end=g.round===7&&!repeat;if(end&&drawn&&g.pool){let p=g.points.map((x,i)=>x+d[i]),tops=ids.filter(i=>p[i]===Math.max(...p));tops.forEach(i=>{d[i]+=g.pool/tops.length;lines.push('供托 → '+g.names[i]+' '+g.pool/tops.length)})}let record=label()+' '+g.h+'本场 · '+lines.join(' / ');modal('<h2>确认点棒收支</h2><p>'+lines.map(esc).join('<br>')+'</p><p>'+(end?'半庄结束':repeat?'庄家连庄':'轮换庄家')+'</p><button id="commit">确认入账</button>');commit.onclick=()=>{snapshot();g.points=g.points.map((x,i)=>x+d[i]);g.log.push(record);if(!drawn||end)g.pool=0;g.ready=[];g.h=repeat||drawn?g.h+1:0;if(!repeat)g.round++;g.done=end;box.close();save()}}
+let offline='本地文件模式';render();if('serviceWorker' in navigator&&location.protocol!=='file:'){offline='正在准备离线缓存';navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{offline='离线已就绪';render()}).catch(()=>{offline='离线缓存失败，请联网重新打开';render()})}
+</script></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
